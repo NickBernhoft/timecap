@@ -35,9 +35,7 @@ timespec timerDiff(timespec start, timespec finish);
 void timerDiv(timespec *timer, int divisor);
 double printTimer(timespec *timer);
 
-char* loadFile(const char* filename);
-
-
+timespec *timer = malloc(sizeof(timespec));
 
 int startTimer(timespec *ts)
 {
@@ -97,6 +95,8 @@ void timerDiv(timespec *timer, int divisor)
 /* returns a double represensting the number of seconds passed*/
 double printTimer(timespec *timer)
 {
+    if(timer == NULL){return -1.0};
+
     printf("Time Elapsed: %lld.%09ld s ", (long long)timer->tv_sec, timer->tv_nsec);
 
     if (timer->tv_sec == 0 && timer->tv_nsec < 1000L) // < 1 us (0 - 999 ns)
