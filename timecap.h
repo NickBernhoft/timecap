@@ -35,16 +35,10 @@ timespec timerDiff(timespec start, timespec finish);
 void timerDiv(timespec *timer, int divisor);
 double printTimer(timespec *timer);
 
-timespec *timer = malloc(sizeof(timespec));
-
 int startTimer(timespec *ts)
 {
     // error handling
-    if(ts == NULL)
-    {
-        // printf("error starting timer: Timer is NULL\n");
-        return -1;
-    }
+    if(ts == NULL) {return -1;}
     // record the start time
     clock_gettime(BENCH_CLOCK, ts);
     return 0;
@@ -54,7 +48,7 @@ int startTimer(timespec *ts)
 // modifies the incoming timespec to be have the final runtime
 int endTimer(timespec *ts)
 {
-    if(timer == NULL){return -1;}
+    if(ts == NULL) {return -1;}
 
     timespec start = *ts;
     clock_gettime(BENCH_CLOCK, ts);
@@ -95,7 +89,7 @@ void timerDiv(timespec *timer, int divisor)
 /* returns a double represensting the number of seconds passed*/
 double printTimer(timespec *timer)
 {
-    if(timer == NULL){return -1.0};
+    if(timer == NULL){return -1.0;}
 
     printf("Time Elapsed: %lld.%09ld s ", (long long)timer->tv_sec, timer->tv_nsec);
 
