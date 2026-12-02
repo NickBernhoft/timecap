@@ -3,12 +3,10 @@
 ### This is a simple header for captureing high resolution times across multiple platforms. it requires C11 or higher, for use of the the timespec struct.
 
 #### usage:
-allocate a timespec struct to use as a timer
-use startTimer() to initialize the timer
-use stopTimer() to record the time since starting. 
-use printTimer() to see the times in human readable formats
-
-
+allocate a timespec struct to use as a timer<br>
+use startTimer() to initialize the timer<br>
+use stopTimer() to record the time since starting<br>
+use printTimer() to see the time elapsed in console<br>
 
 #### simple usage example:
 ```c
@@ -52,11 +50,8 @@ void timerDiv(timespec *timer, int divisor);
 double printTimer(timespec *timer);
 // prints the time represented in the timespec in human readable form
 // adjusting to nearest unit (s, ms, us, ns), showing 3 additional places (ex 455.234 ms)
-// returns time as a double repernseing the timespec as seconds
-// return type supports up tp 2^23 (8,388,608) seconds or 97.1 days
+// nanosecond percision of return double is lost after 2^23 seconds.
 ```
 
-
-
-timer overflow:
+timer overflow:<br>
 on a 32 bit system the overflow of the timer is estimated to be about 68 years of uptime. on 64 but systems it is about 292 billion years.
